@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dropout Prevention System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>Student Dropout Prevention System</h1>
+                    <p>AI-Powered Student Success Platform</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="userRole" class="form-label">Select Role</label>
+                        <select id="userRole" class="form-control" required>
+                            <option value="">Choose your role</option>
+                            <option value="admin">Administrator</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" id="username" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                    <div id="loginError" class="error-message hidden"></div>
+                </form>
+                <div class="demo-credentials">
+                    <h4>Demo Credentials:</h4>
+                    <p><strong>Admin:</strong> admin / admin123</p>
+                    <p><strong>Teacher:</strong> teacher / teacher123</p>
+                    <p><strong>Student:</strong> student / student123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button id="sidebarToggle" class="btn btn--secondary btn--sm">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <span id="userWelcome" class="user-welcome"></span>
+                    <button id="logoutBtn" class="btn btn--outline btn--sm">
+                        <span class="material-icons">logout</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-content">
+                <div class="nav-section admin-only">
+                    <h3>Admin</h3>
+                    <a href="#" class="nav-link" data-page="dashboard">
+                        <span class="material-icons">dashboard</span>
+                        Dashboard
+                    </a>
+                    <a href="#" class="nav-link" data-page="students">
+                        <span class="material-icons">group</span>
+                        Student Management
+                    </a>
+                    <a href="#" class="nav-link" data-page="analytics">
+                        <span class="material-icons">analytics</span>
+                        Analytics
+                    </a>
+                    <a href="#" class="nav-link" data-page="upload">
+                        <span class="material-icons">cloud_upload</span>
+                        Data Upload
+                    </a>
+                </div>
+                <div class="nav-section teacher-only">
+                    <h3>Teacher</h3>
+                    <a href="#" class="nav-link" data-page="dashboard">
+                        <span class="material-icons">dashboard</span>
+                        Dashboard
+                    </a>
+                    <a href="#" class="nav-link" data-page="students">
+                        <span class="material-icons">group</span>
+                        My Students
+                    </a>
+                    <a href="#" class="nav-link" data-page="analytics">
+                        <span class="material-icons">analytics</span>
+                        Class Analytics
+                    </a>
+                </div>
+                <div class="nav-section student-only">
+                    <h3>Student</h3>
+                    <a href="#" class="nav-link" data-page="dashboard">
+                        <span class="material-icons">dashboard</span>
+                        My Dashboard
+                    </a>
+                    <a href="#" class="nav-link" data-page="chat">
+                        <span class="material-icons">chat</span>
+                        AI Counselor
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="content-page active">
+                <div class="dashboard-grid">
+                    <!-- Overview Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon high-risk">
+                                <span class="material-icons">warning</span>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="highRiskCount">25</h3>
+                                <p>High Risk Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon medium-risk">
+                                <span class="material-icons">info</span>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="mediumRiskCount">45</h3>
+                                <p>Medium Risk Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon low-risk">
+                                <span class="material-icons">check_circle</span>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="lowRiskCount">80</h3>
+                                <p>Low Risk Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon total">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalStudents">150</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-row">
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <h3>Risk Level Distribution</h3>
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <h3>Performance Trends</h3>
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h3>Recent Alerts</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <span class="activity-icon high-risk">
+                                    <span class="material-icons">warning</span>
+                                </span>
+                                <div class="activity-content">
+                                    <p><strong>Alice Johnson</strong> has been flagged as high risk</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon medium-risk">
+                                    <span class="material-icons">info</span>
+                                </span>
+                                <div class="activity-content">
+                                    <p><strong>David Wilson</strong> attendance dropped below 60%</p>
+                                    <span class="activity-time">5 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Page -->
+            <div id="studentsPage" class="content-page">
+                <div class="page-header">
+                    <h2>Student Management</h2>
+                    <div class="page-actions">
+                        <input type="text" id="studentSearch" class="form-control" placeholder="Search students...">
+                        <select id="riskFilter" class="form-control">
+                            <option value="">All Risk Levels</option>
+                            <option value="high">High Risk</option>
+                            <option value="medium">Medium Risk</option>
+                            <option value="low">Low Risk</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="students-table-container">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Roll Number</th>
+                                <th>Class</th>
+                                <th>Risk Level</th>
+                                <th>Risk Score</th>
+                                <th>Attendance</th>
+                                <th>GPA</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Students will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div id="analyticsPage" class="content-page">
+                <div class="page-header">
+                    <h2>Analytics & Reports</h2>
+                </div>
+                <div class="analytics-grid">
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <h3>Attendance Trends</h3>
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                    <div class="analytics-summary">
+                        <h3>Key Metrics</h3>
+                        <div class="metrics-list">
+                            <div class="metric-item">
+                                <span class="metric-label">Average Attendance</span>
+                                <span class="metric-value">75%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Average GPA</span>
+                                <span class="metric-value">2.86</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Students at Risk</span>
+                                <span class="metric-value">46.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Page -->
+            <div id="chatPage" class="content-page">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2>AI Counselor</h2>
+                        <p>Get support and guidance for your academic journey</p>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be populated by JavaScript -->
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="chat-input-group">
+                            <input type="text" id="chatInput" class="form-control" placeholder="Type your message...">
+                            <button id="sendMessageBtn" class="btn btn--primary">
+                                <span class="material-icons">send</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Page -->
+            <div id="uploadPage" class="content-page">
+                <div class="page-header">
+                    <h2>Data Upload</h2>
+                    <p>Upload student data files (CSV, Excel)</p>
+                </div>
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <span class="material-icons upload-icon">cloud_upload</span>
+                        <h3>Drop files here or click to browse</h3>
+                        <p>Supported formats: CSV, XLSX, XLS</p>
+                        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" multiple hidden>
+                    </div>
+                    <div class="upload-progress hidden" id="uploadProgress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p id="progressText">Uploading...</p>
+                    </div>
+                    <div class="upload-results hidden" id="uploadResults">
+                        <h3>Upload Complete</h3>
+                        <p>Successfully processed <span id="processedCount">0</span> records</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
